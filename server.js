@@ -3,11 +3,11 @@ const app = express();
 const path = require('path');
 const PORT = 3000;
 
-// Middleware - To serve your HTML, CSS, and JS files
+// Middleware
 app.use(express.static('./'));
 app.use(express.json());
 
-// Updated Product Data with high-reliability image links
+// Product Data
 const products = [
     {
         id: 1,
@@ -32,13 +32,12 @@ const products = [
     }
 ];
 
-// API Route to fetch products
+// API Route
 app.get('/api/products', (req, res) => {
     res.json(products);
 });
 
-// Start the StyleVoyage Server
+// Start Server
 app.listen(PORT, () => {
     console.log(`✅ StyleVoyage server is running at http://localhost:${PORT}`);
-    console.log('Local product data is active with stable image links.');
 });
